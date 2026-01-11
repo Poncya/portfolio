@@ -1,0 +1,615 @@
+/* =========================
+   Base
+========================= */
+*,
+*::before,
+*::after{
+  box-sizing: border-box;
+}
+
+html, body{
+  width:100%;
+  height:100%;
+  margin:0;
+  overflow:hidden;
+  font-family: "fot-tsukuardgothic-std", sans-serif, "Hiragino Sans", "Noto Sans JP", sans-serif;
+}
+
+/* =========================
+   Background (Fixed)
+========================= */
+.bg-gradient{
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #897DB2 0%, #93C4DE 100%);
+}
+
+/* =========================
+   Scroll / Screens
+========================= */
+.scroller{
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  overflow-y: auto;
+  scroll-snap-type: none;
+  overflow-anchor: none;
+}
+
+.screen{
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+/* =========================
+   Home (viewport / stage / bg)
+========================= */
+.viewport{
+  position:relative;
+  width:100vw;
+  height:100vh;
+  overflow:hidden;
+  background: transparent;
+}
+
+.stage{
+  position:absolute;
+  left:0;
+  top:0;
+  transform-origin: top left;
+}
+
+.bg{
+  position:absolute;
+  left:0; top:0;
+  width:100%;
+  height:100%;
+  z-index:1;
+
+  background-image: url("/assets/web.png");
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 100% 100%;
+}
+
+/* =========================
+   Stickers
+========================= */
+.sticker{
+  position:absolute;
+  z-index:2;
+  display:block;
+  transition: opacity .18s ease, filter .18s ease;
+}
+.sticker img{
+  width:100%;
+  height:100%;
+  display:block;
+}
+
+.viewport.spotlight .bg{
+  filter: brightness(.55) saturate(.9);
+  transition: filter .18s ease;
+}
+.viewport.spotlight .sticker:not(.active){
+  opacity:.35;
+}
+.sticker.active{
+  opacity:1 !important;
+}
+
+/* Edit mode */
+.viewport.edit .sticker{
+  outline: 2px dashed rgba(255,255,255,.8);
+  outline-offset: 4px;
+  cursor: move;
+}
+.viewport.edit .sticker::after{
+  content:"";
+  position:absolute;
+  right:-10px; bottom:-10px;
+  width:16px; height:16px;
+  background: rgba(255,255,255,.9);
+  border-radius: 3px;
+}
+
+/* =========================
+   ABOUT（全体スクロール優先 / トグル開いた時だけABOUT内スクロール）
+========================= */
+#about{
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.about-stars{
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* ✅ 通常：ABOUT内スクロールOFF（＝全体スクロールが効く） */
+#about .about-wrap{
+  position: relative;
+  z-index: 1;
+
+  height: 100%;
+  width: 100%;
+
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(20px, 4vw, 56px);
+  padding: clamp(22px, 5vw, 72px);
+  padding-bottom: 32px;
+
+  overflow-y: hidden;   /* ★通常はOFF */
+  overflow-x: hidden;
+
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: auto;
+
+  /* flex内でスクロールが効くように保険 */
+  min-height: 0;
+}
+
+/* ✅ トグルが1つでも開いたらABOUT内スクロールON */
+#about.is-scrollable .about-wrap{
+  overflow-y: auto;
+}
+
+/* ===== Layout ===== */
+.about-left{
+  flex: 0 0 min(440px, 46vw);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 48px;
+  min-height: 0;
+}
+
+.about-right{
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  color: rgba(0,0,0,.86);
+  margin-top: -20px;
+}
+
+/* ===== Stars ===== */
+.about-star{
+  position: absolute;
+  width: 123px;
+  height: 95px;
+  object-fit: contain;
+  display:block;
+}
+.about-star.star-1{
+  top: 10%;
+  right: 7%;
+  transform: rotate(8deg);
+}
+.about-star.star-2{
+  bottom: 10%;
+  left: 6%;
+  transform: rotate(-10deg);
+}
+
+/* ===== Text ===== */
+.about-title{
+  margin: 0 0 18px 0;
+  font-size: clamp(24px, 3vw, 36px);
+  letter-spacing: .04em;
+}
+
+.about-basic{
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.about-line{
+  display:flex;
+  gap: 12px;
+  align-items: baseline;
+}
+.about-label{
+  width: 64px;
+  font-weight: 700;
+  opacity: .75;
+}
+.about-value{
+  font-weight: 600;
+}
+
+/* ===== Photo card ===== */
+.photo-card{
+  position: relative;
+  width: min(420px, 42vw);
+  max-width: 480px;
+  background: #fff;
+  padding: 16px 16px 64px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.22);
+}
+.about-photo{
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.photo-card::after{
+  content:"";
+  position:absolute;
+  inset: 10px 10px 58px 10px;
+  border: 1px solid rgba(0,0,0,.06);
+  pointer-events:none;
+}
+.photo-card .tape{
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 150px;
+  height: 44px;
+  background: #e9dfc9;
+  z-index: 3;
+
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(0,0,0,.05) 0px,
+      rgba(0,0,0,.05) 2px,
+      rgba(255,255,255,.08) 2px,
+      rgba(255,255,255,.08) 7px
+    );
+
+  box-shadow:
+    0 10px 20px rgba(0,0,0,.18),
+    inset 0 0 0 1px rgba(0,0,0,.08);
+}
+.photo-card .tape::before,
+.photo-card .tape::after{
+  content:"";
+  position:absolute;
+  top: 0;
+  width: 10px;
+  height: 100%;
+  opacity: .22;
+  background:
+    radial-gradient(circle at 2px 6px, rgba(0,0,0,.18) 2px, transparent 3px) repeat-y;
+  background-size: 10px 12px;
+}
+.photo-card .tape::before{ left: -6px; }
+.photo-card .tape::after{ right: -6px; transform: scaleX(-1); }
+
+/* ===== Toggles ===== */
+.about-toggle{
+  margin: 14px 0;
+  background: rgba(255,255,255,.65);
+  border: 1px solid rgba(0,0,0,.08);
+  box-shadow: 0 12px 28px rgba(0,0,0,.10);
+}
+.about-toggle > summary{
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 14px;
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  user-select: none;
+}
+.about-toggle > summary::-webkit-details-marker{ display:none; }
+.about-toggle > summary::before{
+  content: "▸";
+  display: inline-block;
+  width: 1em;
+  color: rgba(0,0,0,.65);
+  transform: translateY(1px);
+  transition: transform .18s ease;
+}
+.about-toggle[open] > summary::before{
+  transform: rotate(90deg) translateY(1px);
+}
+.sum-left{
+  display:flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.sum-title{ font-weight: 800; }
+.sum-tags{ font-weight: 600; opacity: .75; }
+.toggle-body{
+  padding: 0 14px 14px 14px;
+  margin-left: calc(1em + 10px);
+  line-height: 1.75;
+  font-weight: 500;
+  white-space: pre-line;
+}
+
+/* ===== Blocks ===== */
+.about-block{
+  margin-top: 14px;
+  padding: 14px;
+  background: rgba(255,255,255,.55);
+  border: 1px solid rgba(0,0,0,.08);
+  box-shadow: 0 12px 28px rgba(0,0,0,.08);
+}
+.block-title{
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.block-body{ line-height: 1.8; }
+.about-mail{
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px){
+  #about .about-wrap{
+    flex-direction: column;
+    justify-content:center;
+    align-items: center;
+    padding: 28px 18px;
+    padding-bottom: 28px;
+  }
+  .about-left{
+    width: 100%;
+    padding-top: 18px;
+  }
+  .photo-card{
+    width: min(440px, 92vw);
+    max-width: 520px;
+  }
+  .about-right{
+    width: min(720px, 94vw);
+    margin-top: 0;
+  }
+  .about-star.star-1{ right: 4%; top: 8%; }
+  .about-star.star-2{ left: 4%; bottom: 8%; }
+}
+
+/* =========================
+   HOBBY (Film / full width)
+========================= */
+#hobby{
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hobby-wrap{
+  width: 100%;
+  height: 100%;
+  padding: clamp(18px, 4vw, 64px);
+  color: rgba(255,255,255,.92);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(14px, 2.4vh, 26px);
+}
+
+.hobby-title{
+  margin: 0;
+  font-size: clamp(26px, 3.2vw, 42px);
+  letter-spacing: .06em;
+}
+
+/* フィルム本体：横幅を画面いっぱい */
+.film{
+  position: relative;
+  width: 100vw;
+  height: min(660px, 70vh);
+
+  margin-left: calc(50% - 50vw);
+  border-radius: 0;
+
+  background: rgba(10,10,12,.92);
+  box-shadow: 0 26px 70px rgba(0,0,0,.35);
+
+  /* フィルム枠の余白（穴と文字のスペース確保） */
+  padding: 78px clamp(20px, 5vw, 72px) 70px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* 上の文字（x軸っぽい） */
+.film::before{
+  content: "MONOFILM A601    21A    MONOFILM A601    MONOFILM A601";
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  right: 22px;
+
+  color: rgba(255,255,255,.65);
+  font-size: 12px;
+  letter-spacing: .14em;
+  opacity: .9;
+  pointer-events: none;
+
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* 左右の丸い点（y軸っぽい） */
+.film::after{
+  content:"";
+  position:absolute;
+  inset: 0;
+  pointer-events:none;
+
+  background:
+    radial-gradient(circle, rgba(255,255,255,.22) 2px, transparent 3px)
+      left 26px top 90px / 26px 26px repeat-y,
+    radial-gradient(circle, rgba(255,255,255,.22) 2px, transparent 3px)
+      right 26px top 90px / 26px 26px repeat-y;
+
+  opacity: .95;
+}
+
+/* =========================
+   3枚カルーセル（pos-left / center / right）
+========================= */
+.film-item{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: clamp(320px, 44vw, 780px);
+  aspect-ratio: 16 / 10;
+
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0,0,0,.35);
+
+  opacity: .74;
+  filter: saturate(.95) brightness(.95);
+
+  transition: transform .38s ease, filter .38s ease, opacity .38s ease;
+  will-change: transform;
+
+  isolation: isolate;
+}
+
+.film-item img{
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* 文字（写真の上に中央表示） */
+.film-text{
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+
+  z-index: 2;
+  pointer-events: none;
+
+  font-family: "fot-tsukuardgothic-std", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  font-size: clamp(20px, 2.4vw, 34px);
+  font-weight: 800;
+  letter-spacing: .08em;
+  color: rgba(255,255,255,.92);
+
+  text-shadow: 0 10px 26px rgba(0,0,0,.55);
+}
+
+/* 読みやすさ用の薄い暗幕（不要なら消してOK） */
+.film-item::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background: rgba(0,0,0,.18);
+}
+
+/* 中央 */
+.film-item.pos-center{
+  z-index: 3;
+  transform: translate(-50%, -50%) scale(1.06);
+  opacity: 1;
+  filter: none;
+}
+
+/* 左 */
+.film-item.pos-left{
+  z-index: 2;
+  transform: translate(-50%, -50%)
+             translateX(clamp(-760px, -42vw, -520px))
+             scale(.92);
+}
+
+/* 右 */
+.film-item.pos-right{
+  z-index: 2;
+  transform: translate(-50%, -50%)
+             translateX(clamp(520px, 42vw, 760px))
+             scale(.92);
+}
+
+.film-item:focus-visible{
+  outline: 3px solid rgba(255,255,255,.65);
+  outline-offset: 4px;
+}
+
+/* スマホ */
+@media (max-width: 900px){
+  .film{
+    height: min(760px, 74vh);
+    padding: 72px 18px 64px;
+  }
+
+  .film-item{
+    width: min(92vw, 720px);
+  }
+
+  .film-item.pos-center{
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+
+  .film-item.pos-left{
+    transform: translate(-50%, -50%)
+               translateX(clamp(-560px, -58vw, -360px))
+               scale(.90);
+  }
+
+  .film-item.pos-right{
+    transform: translate(-50%, -50%)
+               translateX(clamp(360px, 58vw, 560px))
+               scale(.90);
+  }
+}
+
+/* =========================
+   HOBBY：シャッ→フラッシュ→遷移（提案2）
+========================= */
+
+/* 画面フラッシュ（映写っぽい） */
+.page-flash{
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  background: rgba(255,255,255,0);
+  mix-blend-mode: screen;
+}
+
+/* 遷移中にスクロール等を止めたい */
+.is-transitioning{
+  cursor: progress;
+}
+.is-transitioning .scroller{
+  pointer-events: none;
+}
+
+/* フィルム全体の“シャッ”演出 */
+.film.is-shutter{
+  /* ちょい暗く＆シャッぽい */
+  filter: brightness(.92) saturate(.98);
+}
+
+/* クリックしたコマを“露光”っぽく（ほんの少しだけ） */
+.film-item.is-expose{
+  filter: brightness(1.06) contrast(1.02) saturate(1.02);
+}
+
+/* アニメはJSでstyle.animation付けるが、念のための保険 */
+@media (prefers-reduced-motion: reduce){
+  .page-flash{ display:none; }
+}

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio</title>
+
+  <!-- 画像を先読み（任意だけど表示安定する） -->
+  <link rel="preload" as="image" href="/assets/web.png">
+  <link rel="preload" as="image" href="/assets/sticker-about.png">
+  <link rel="preload" as="image" href="/assets/sticker-hobby.png">
+  <link rel="preload" as="image" href="/assets/sticker-project.png">
+  <link rel="preload" as="image" href="/assets/sticker-job.png">
+
+  <link rel="stylesheet" href="/css/style.css?v=6" />
+
+  <!-- Adobe Fonts (Typekit) -->
+  <script>
+    (function(d) {
+      var config = { kitId: 'mpw3xvf', scriptTimeout: 3000, async: true },
+      h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),
+      tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;
+      h.className+=" wf-loading";
+      tk.src='https://use.typekit.net/'+config.kitId+'.js';
+      tk.async=true;
+      tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};
+      s.parentNode.insertBefore(tk,s)
+    })(document);
+  </script>
+</head>
+
+<body>
+  <!-- スクロールで色が変わる背景（固定） -->
+  <div class="bg-gradient" id="bgGradient"></div>
+
+  <!-- スクロール領域 -->
+  <div class="scroller" id="scroller">
+
+    <!-- 1画面目：Home -->
+    <section class="screen" id="home"
+      data-grad-start="#897DB2"
+      data-grad-end="#897DB2">
+      <div class="viewport" id="viewport">
+        <div class="stage" id="stage" data-fit="cover" style="width:100vw;height:100vh;">
+          <div class="bg" id="bg" aria-hidden="true"></div>
+
+          <a class="sticker" href="#about"
+             data-x="-38.770" data-y="85.034" data-w="513.474" data-h="662.388">
+            <img src="/assets/sticker-about.png" alt="about" />
+          </a>
+
+          <a class="sticker" href="#hobby"
+             data-x="1120.245" data-y="100.245" data-w="166.983" data-h="219.030">
+            <img src="/assets/sticker-hobby.png" alt="hobby" />
+          </a>
+
+          <a class="sticker" href="/project"
+             data-x="966.279" data-y="412.745" data-w="284.654" data-h="177.570">
+            <img src="/assets/sticker-project.png" alt="project" />
+          </a>
+
+          <a class="sticker" href="/job"
+             data-x="761.972" data-y="574.948" data-w="222.782" data-h="144.611">
+            <img src="/assets/sticker-job.png" alt="job" />
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 2画面目：About -->
+    <section class="screen" id="about"
+      data-grad-start="#897DB2"
+      data-grad-end="#93C4DE">
+
+      <div class="about-stars" aria-hidden="true">
+        <img class="about-star star-1" src="/assets/star.png" alt="" />
+        <img class="about-star star-2" src="/assets/star1.png" alt="" />
+      </div>
+
+      <!-- ✅ about-wrap は1つだけ -->
+      <div class="about-wrap">
+
+        <div class="about-left">
+          <div class="photo-card">
+            <span class="tape" aria-hidden="true"></span>
+            <img class="about-photo" src="/assets/about-photo.jpg" alt="Noko photo" />
+          </div>
+        </div>
+
+        <div class="about-right">
+          <h2 class="about-title">ABOUT</h2>
+
+          <div class="about-basic">
+            <div class="about-line">
+              <span class="about-label">名前</span>
+              <span class="about-value">中屋暢胡 (なかや のこ)</span>
+            </div>
+
+            <div class="about-line">
+              <span class="about-label">学校</span>
+              <span class="about-value">神山まるごと高専</span>
+            </div>
+          </div>
+
+          <details class="about-toggle">
+            <summary>
+              <span class="sum-left">
+                <span class="sum-title">性格</span>
+                <span class="sum-tags">自立、楽しさ、健康</span>
+              </span>
+            </summary>
+            <div class="toggle-body">
+              自己管理を大切にして健康を維持し、目標や「やりたい」を恐れずに挑戦しながら、楽しく充実した毎日を送ります。
+            </div>
+          </details>
+
+          <details class="about-toggle">
+            <summary>
+              <span class="sum-left">
+                <span class="sum-title">モットー</span>
+                <span class="sum-tags">1.5倍返し</span>
+              </span>
+            </summary>
+            <div class="toggle-body">
+              人にしてもらったことや、仲間から0.1のアイデアを受け取ったら、それを自分なりに大きくして返し、仲間やチームに貢献したいと思っています。
+            </div>
+          </details>
+
+          <details class="about-toggle">
+            <summary>
+              <span class="sum-left">
+                <span class="sum-title">好きなこと</span>
+                <span class="sum-tags">ダンス、歌、ライフコーディネート</span>
+              </span>
+            </summary>
+            <div class="toggle-body">
+              ダンスや歌、演劇など表現することが好きです。<br>
+              また、体と心の健康にも強い関心があり、今の自分にいちばん合う生活リズムや習慣をつくっています。<br>
+              授業では「現代社会」が特に好きで、心理学にも興味があるので、これからもっと学んでいきたいと考えています。
+            </div>
+          </details>
+
+          <div class="about-block">
+            <div class="block-title">過去の習い事</div>
+            <div class="block-body">
+              ダンス（1年間）<br>
+              そろばん（一級）<br>
+              演劇（3年間）<br>
+              学習塾（集団、個別、タブレット、オンライン、家庭）
+            </div>
+          </div>
+
+          <div class="about-block">
+            <div class="block-title">連絡先</div>
+            <div class="block-body">
+              <a class="about-mail" href="mailto:kmc2327@kamiayam.ac.jp">kmc2327@kamiayam.ac.jp</a>
+            </div>
+          </div>
+
+        </div><!-- /about-right -->
+      </div><!-- /about-wrap -->
+    </section>
+
+    <!-- 3画面目：Hobby -->
+    <section class="screen" id="hobby"
+      data-grad-start="#93c4de"
+      data-grad-end="#93c4de">
+
+      <div class="hobby-wrap">
+        <h2 class="hobby-title">HOBBY</h2>
+
+        <div class="film" id="hobbyFilm" aria-label="Hobby film carousel">
+
+          <button class="film-item pos-left" type="button"
+            data-id="dance" data-link="/hobby/dance" aria-label="Dance">
+            <img src="/assets/hobby-dance.jpg" alt="Dance" />
+            <span class="film-text">ダンス</span>
+          </button>
+
+          <button class="film-item pos-center" type="button"
+            data-id="video" data-link="/hobby/video" aria-label="Video Production">
+            <img src="/assets/hobby-video.jpg" alt="Video Production" />
+            <span class="film-text">映像制作</span>
+          </button>
+
+          <button class="film-item pos-right" type="button"
+            data-id="trip" data-link="/hobby/trip" aria-label="Travel & Cafe">
+            <img src="/assets/hobby-travel.jpg" alt="Travel & Cafe" />
+            <span class="film-text">旅行 / カフェ巡り</span>
+          </button>
+
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /scroller -->
+
+  <button id="exportBtn"
+    style="display:none; position:fixed; right:16px; bottom:16px; z-index:9999; padding:10px 14px;">
+    Export layout
+  </button>
+
+  <script defer src="/js/script.js?v=6"></script>
+</body>
+</html>
