@@ -1061,29 +1061,6 @@ html, body {
   transform-origin: top left;
 }
 
-/* --- ホームページのメイン画像（web.png）の調整 --- */
-.m-sticker img, 
-.mobile-stickers img {
-  /* 画面の高さ（vh）を基準に制限をかけると、スクロールせずに収まりやすくなります */
-  max-height: 85vh !important; 
-  width: auto !important;      /* 横幅を自動にして比率を維持 */
-  max-width: 90% !important;   /* 左右に少し余白を持たせる */
-  object-fit: contain !important; /* 枠内にきれいに収める */
-  display: block;
-  margin: 0 auto;              /* 中央寄せ */
-}
-
-/* もし特定のクラス（例：web-png）がついている場合はそちらを指定 */
-img[src*="web.png"] {
-  max-height: 80vh !important;
-  width: auto !important;
-  margin: 0 auto;
-}
-
-
-
-
-
 
 /* 3. スマホ・タブレット（共通）のレスポンシブ設定 */
 @media (max-width: 900px) {
@@ -1128,31 +1105,6 @@ img[src*="web.png"] {
 @media (max-width: 480px) {
   .about-right h2 { font-size: 24px; }
   .about-desc { font-size: 14px; }
-}
-
-/* --- スマホ専用：背景切り替えと要素の整理 --- */
-@media (max-width: 768px) {
-
-  html, body {
-    overflow-y: auto !important;
-    height: auto !important;
-  }
-
-  .viewport {
-    /* 1. 背景をスマホ用に差し替え */
-    background-image: url('../assets/sumaho.png') !important;
-    background-size: cover; /* 画面全体を覆う */
-    background-position: center top;
-    height: 100dvh; /* 画面の高さにぴったり合わせる */
-    width: 100vw;
-    overflow: visible !important;
-  }
-
-  /* 2. PC用のステッカーやステージ（web.png）を非表示にする */
-  .stage, 
-  .sticker {
-    display: none !important;
-  }
 }
 
 /* PCではスマホ用ステッカーを隠す */
@@ -1512,5 +1464,49 @@ img[src*="web.png"] {
   /* スマホの背景が真っ白にならないように設定 */
   body {
     background-color: #cde2e7; /* ノートの地の色に近い色を設定 */
+  }
+}
+
+/* ==========================================================================
+   スマホ専用：重複を排除し、配置を確定させる（最優先）
+   ========================================================================== */
+@media screen and (max-width: 768px) {
+  /* PC用の要素を徹底的に隠す */
+  .stage, 
+  #stage, 
+  .viewport:not(.edit) .sticker { 
+    display: none !important; 
+    opacity: 0 !important; 
+    pointer-events: none !important; 
+  }
+
+  /* スマホ版の土台を設定 */
+  .viewport {
+    background-image: url('../assets/sumaho.png') !important;
+    background-size: cover;
+    background-position: center top;
+    height: 100dvh;
+    width: 100vw;
+    overflow: hidden !important;
+    position: relative;
+  }
+
+  /* スマホ用ステッカー（m-sticker）だけを強制表示 */
+  .mobile-stickers {
+    display: block !important;
+    position: absolute;
+    inset: 0;
+    z-index: 100;
+  }
+
+  .m-sticker {
+    display: block !important;
+    position: absolute !important;
+    z-index: 101;
+  }
+
+  .m-sticker img {
+    width: 100% !important;
+    height: auto !important;
   }
 }
