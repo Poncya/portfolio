@@ -227,13 +227,21 @@ window.addEventListener("DOMContentLoaded", () => {
 
   function exportLayout() {
     const scale = window.__stageScale || 1;
-    const data = stickers.map((el) => ({
-      href: el.getAttribute("href"),
-      x: +(num(el.style.left) / scale).toFixed(4),
-      y: +(num(el.style.top) / scale).toFixed(4),
-      w: +(num(el.style.width) / scale).toFixed(4),
-      h: +(num(el.style.height) / scale).toFixed(4),
-    }));
+   const data = stickers.map((el) => {
+    // 画面上の実際の表示位置 (px) を取得して、数値に変える
+    const x = parseFloat(el.style.left) || 0;
+    const y = parseFloat(el.style.top) || 0;
+    const w = parseFloat(el.style.width) || 0;
+    const h = parseFloat(el.style.height) || 0;
+
+    return {
+      href: el.getAttribute("href") || "#",
+      x: +x.toFixed(3),
+      y: +y.toFixed(3),
+      w: +w.toFixed(3),
+      h: +h.toFixed(3)
+   };
+   });
 
     const text = JSON.stringify(data, null, 2);
     navigator.clipboard.writeText(text).then(() => {

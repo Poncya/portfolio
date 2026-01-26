@@ -1004,10 +1004,8 @@ html:has(.dance-page-body) body {
 
 /* 共通の準備中スタイル */
 .sticker.coming-soon {
-  filter: brightness(0.4) grayscale(0.3); /* 明るさを40%に、少し色を抜く */
-  cursor: default !important;           /* 指マークを禁止 */
-  pointer-events: none;                 /* クリック判定を完全に無効化 */
-  position: absolute;                   /* 位置指定(data-x等)が効くように保持 */
+  filter: brightness(0.4) grayscale(0.3);
+  cursor: default !important;
 }
 
 /* ホバー時に明るくなるエフェクトなどを無効化 */
@@ -1032,6 +1030,15 @@ html:has(.dance-page-body) body {
   text-shadow: 0 0 8px rgba(0,0,0,0.8);
   white-space: nowrap;
   opacity: 0.8;
+}
+
+.viewport.edit .sticker.coming-soon {
+  pointer-events: auto !important;
+  cursor: move !important;
+}
+
+.viewport:not(.edit) .sticker.coming-soon {
+  pointer-events: none;
 }
 
 /* --- 既存のコードの末尾、@mediaが始まる手前あたりから下をこれに差し替え --- */
