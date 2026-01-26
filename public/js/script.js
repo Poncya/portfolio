@@ -61,7 +61,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const sy = vh / ih;
     
     // Math.min ではなく Math.max にすることで、画面の隙間を埋めるように拡大します
-    const scale = Math.max(sx, sy); 
+    const scale = Math.max(sx, sy) * 1.1;
 
     window.__stageScale = scale;
 
