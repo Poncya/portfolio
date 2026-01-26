@@ -5,16 +5,14 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Portfolio</title>
 
-  <!-- 画像を先読み（任意だけど表示安定する） -->
-  <link rel="preload" as="image" href="/assets/web.png">
-  <link rel="preload" as="image" href="/assets/sticker-about.png">
-  <link rel="preload" as="image" href="/assets/sticker-hobby.png">
-  <link rel="preload" as="image" href="/assets/sticker-project.png">
-  <link rel="preload" as="image" href="/assets/sticker-job.png">
+  <link rel="preload" as="image" href="public/assets/web.png">
+  <link rel="preload" as="image" href="public/assets/sticker-about.png">
+  <link rel="preload" as="image" href="public/assets/sticker-hobby.png">
+  <link rel="preload" as="image" href="public/assets/sticker-project.png">
+  <link rel="preload" as="image" href="public/assets/sticker-job.png">
 
-  <link rel="stylesheet" href="/css/style.css?v=6" />
+  <link rel="stylesheet" href="public/css/style.css?v=6" />
 
-  <!-- Adobe Fonts (Typekit) -->
   <script>
     (function(d) {
       var config = { kitId: 'mpw3xvf', scriptTimeout: 3000, async: true },
@@ -30,26 +28,23 @@
 </head>
 
 <body>
-  <!-- スクロールで色が変わる背景（固定） -->
   <div class="bg-gradient" id="bgGradient"></div>
 
-  <!-- スクロール領域 -->
   <div class="scroller" id="scroller">
 
-    <!-- 1画面目：Home -->
     <section class="screen" id="home"
       data-grad-start="#897DB2"
       data-grad-end="#897DB2">
       <div class="viewport" id="viewport">
         <div class="mobile-stickers">
           <a href="#about" class="m-sticker">
-            <img src="/assets/sticker-about.png" alt="about">
+            <img src="public/assets/sticker-about.png" alt="about">
           </a>
           <a href="#hobby" class="m-sticker">
-            <img src="/assets/sticker-hobby.png" alt="hobby">
+            <img src="public/assets/sticker-hobby.png" alt="hobby">
           </a>
           <a href="#" class="m-sticker coming-soon">
-            <img src="/assets/sticker-project.png" alt="project">
+            <img src="public/assets/sticker-project.png" alt="project">
           </a>
         </div>
 
@@ -58,57 +53,52 @@
 
           <a class="sticker" href="#about"
              data-x="-10" data-y="85.034" data-w="513.474" data-h="680.388">
-            <img src="/assets/sticker-about.png" alt="about" />
+            <img src="public/assets/sticker-about.png" alt="about" />
           </a>
 
           <a class="sticker" href="#hobby"
              data-x="1120.245" data-y="100.245" data-w="166.983" data-h="219.030">
-            <img src="/assets/sticker-hobby.png" alt="hobby" />
+            <img src="public/assets/sticker-hobby.png" alt="hobby" />
           </a>
 
           <div class="sticker coming-soon"
             data-x="966.279" data-y="412.745" data-w="284.654" data-h="177.570">
-            <img src="/assets/sticker-project.png" alt="project" />
+            <img src="public/assets/sticker-project.png" alt="project" />
           </div>
 
           <div class="sticker coming-soon"
             data-x="761.972" data-y="574.948" data-w="222.782" data-h="144.611">
-            <img src="/assets/sticker-job.png" alt="job" />
+            <img src="public/assets/sticker-job.png" alt="job" />
           </div>
 
         </div>
       </div>
     </section>
 
-    <!-- 2画面目：About -->
     <section class="screen" id="about"
       data-grad-start="#897DB2"
       data-grad-end="#93C4DE">
 
       <div class="about-stars" aria-hidden="true">
-        <img class="about-star star-1" src="/assets/star.png" alt="" />
-        <img class="about-star star-2" src="/assets/star1.png" alt="" />
+        <img class="about-star star-1" src="public/assets/star.png" alt="" />
+        <img class="about-star star-2" src="public/assets/star1.png" alt="" />
       </div>
 
-      <!-- ✅ about-wrap は1つだけ -->
       <div class="about-wrap">
-
         <div class="about-left">
           <div class="photo-card">
             <span class="tape" aria-hidden="true"></span>
-            <img class="about-photo" src="/assets/about-photo.jpg" alt="Noko photo" />
+            <img class="about-photo" src="public/assets/about-photo.jpg" alt="Noko photo" />
           </div>
         </div>
 
         <div class="about-right">
           <h2 class="about-title">ABOUT</h2>
-
           <div class="about-basic">
             <div class="about-line">
               <span class="about-label">名前</span>
               <span class="about-value">中屋暢胡 (なかや のこ)</span>
             </div>
-
             <div class="about-line">
               <span class="about-label">学校</span>
               <span class="about-value">神山まるごと高専</span>
@@ -169,30 +159,25 @@
               <a class="about-mail" href="mailto:kmc2327@kamiayam.ac.jp">kmc2327@kamiayam.ac.jp</a>
             </div>
           </div>
-
-        </div><!-- /about-right -->
-      </div><!-- /about-wrap -->
+        </div>
+      </div>
     </section>
 
-    <!-- 3画面目：Hobby -->
     <section class="screen" id="hobby"
       data-grad-start="#93c4de"
       data-grad-end="#93c4de">
-
       <div class="hobby-wrap">
         <h2 class="hobby-title">HOBBY</h2>
-
         <div class="film" id="hobbyFilm" aria-label="Hobby film carousel">
-
           <button class="film-item pos-left" type="button"
-            data-id="dance" data-link="/hobby/dance" aria-label="Dance">
-            <img src="/assets/hobby-dance.jpg" alt="Dance" />
+            data-id="dance" data-link="dance.html" aria-label="Dance">
+            <img src="public/assets/hobby-dance.jpg" alt="Dance" />
             <span class="film-text">ダンス</span>
           </button>
 
           <button class="film-item pos-center" type="button"
-            data-id="video" data-link="/hobby/video" aria-label="Video Production">
-            <img src="/assets/hobby-video.jpg" alt="Video Production" />
+            data-id="video" data-link="hobby-video.html" aria-label="Video Production">
+            <img src="public/assets/hobby-video.jpg" alt="Video Production" />
             <span class="film-text">映像制作</span>
           </button>
 
@@ -200,57 +185,42 @@
             data-id="trip" 
             style="pointer-events: none; cursor: default;" 
             aria-label="Coming soon">
-            <img src="/assets/hobby-travel.jpg" alt="Coming soon" />
+            <img src="public/assets/hobby-travel.jpg" alt="Coming soon" />
             <span class="film-text">Coming soon...</span>
-        </button>
-
+          </button>
         </div>
       </div>
     </section>
 
-        <!-- 4画面目：Contact（※scrollerの中に置く！） -->
-<section class="screen" id="contact"
-  data-grad-start="#93c4de"
-  data-grad-end="#93c4de">
-
-  <div class="contact-wrap">
-    <h2 class="contact-title">CONTACT</h2>
-
-    <form class="contact-form" id="contactForm">
-      <label class="contact-label">
-        <span>お名前</span>
-        <input class="contact-input" type="text" name="name" required autocomplete="name" />
-      </label>
-
-      <label class="contact-label">
-        <span>メールアドレス</span>
-        <input class="contact-input" type="email" name="email" required autocomplete="email" />
-      </label>
-
-      <label class="contact-label">
-        <span>お問い合わせ内容</span>
-        <textarea class="contact-textarea" name="message" rows="6" required></textarea>
-      </label>
-
-      <div class="contact-actions">
-        <button class="contact-btn" type="submit">送信</button>
-        <p class="contact-status" id="contactStatus" aria-live="polite"></p>
+    <section class="screen" id="contact"
+      data-grad-start="#93c4de"
+      data-grad-end="#93c4de">
+      <div class="contact-wrap">
+        <h2 class="contact-title">CONTACT</h2>
+        <form class="contact-form" id="contactForm">
+          <label class="contact-label">
+            <span>お名前</span>
+            <input class="contact-input" type="text" name="name" required autocomplete="name" />
+          </label>
+          <label class="contact-label">
+            <span>メールアドレス</span>
+            <input class="contact-input" type="email" name="email" required autocomplete="email" />
+          </label>
+          <label class="contact-label">
+            <span>お問い合わせ内容</span>
+            <textarea class="contact-textarea" name="message" rows="6" required></textarea>
+          </label>
+          <div class="contact-actions">
+            <button class="contact-btn" type="submit">送信</button>
+            <p class="contact-status" id="contactStatus" aria-live="polite"></p>
+          </div>
+        </form>
+        <img class="contact-corner-img" src="public/assets/starright.png" alt="" aria-hidden="true" />
       </div>
-    </form>
+    </section>
 
-    <!-- ✅ 右下の画像（必要なら） -->
-    <img class="contact-corner-img" src="/assets/starright.png" alt="" aria-hidden="true" />
   </div>
-</section>
 
-
-  </div><!-- /scroller -->
-
-  <button id="exportBtn"
-    style="display:none; position:fixed; right:16px; bottom:16px; z-index:9999; padding:10px 14px;">
-    Export layout
-  </button>
-
-  <script defer src="/js/script.js?v=6"></script>
+  <script defer src="public/js/script.js?v=6"></script>
 </body>
 </html>
