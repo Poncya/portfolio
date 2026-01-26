@@ -57,19 +57,20 @@ html, body {
   position: absolute;
   left: 0;
   top: 0;
-  transform-origin: 0 0;
+  transform-origin: top left;
 }
 
 .bg {
   position: absolute; 
   top: 0;
   left: 0;
-  /* width/height は指定せず、JSの stage.style に任せるのが今のスクリプトの仕様です */
-  z-index: -1 !important;
-  background-image: url("../assets/web.png") !important;
+  width: 1440px; /* ここを制作時のデザイン（Figma等）の横幅に固定する */
+  height: 900px; /* ここを制作時のデザインの縦幅に固定する */
+  z-index: 1;
+  background-image: url("../assets/web.png");
   background-repeat: no-repeat;
   background-position: 0 0;
-  background-size: 100% 100%; 
+  background-size: contain; /* 100% 100% ではなく contain に */
   pointer-events: none;
 }
 
@@ -1078,6 +1079,10 @@ img[src*="web.png"] {
   width: auto !important;
   margin: 0 auto;
 }
+
+
+
+
 
 
 /* 3. スマホ・タブレット（共通）のレスポンシブ設定 */
