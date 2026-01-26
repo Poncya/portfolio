@@ -753,313 +753,139 @@ body.video-bg {
    DANCE PAGE OPTIMIZED (最終統合版)
    ========================================================================== */
 
-/* 1. HTML/BODYのスクロールロックを解除 (ダンスページのみ) */
+/* ==========================================================================
+   DANCE PAGE OPTIMIZED (ダンスページ専用設定)
+   ========================================================================== */
+
+/* 1. スクロールロック解除 */
 html:has(.dance-page-body), 
 html:has(.dance-page-body) body {
   overflow: auto !important;
   height: auto !important;
 }
 
-/* 2. 背景とスクロールの基本設定 */
+/* 2. 背景と全体レイアウト */
 .dance-page-body {
   display: block !important;
   margin: 0 !important;
-  padding: 0 !important;
   width: 100% !important;
   min-height: 100vh !important;
-  height: auto !important;
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
-  box-sizing: border-box;
-  padding-top: 5vh !important;
-  /* 背景グラデーション設定 */
-  background: linear-gradient(
-    to bottom, 
-    #cde2e7 0px, 
-    #051637 151px, 
-    #051637 calc(100% - 120px), 
-    #cde2e7 100%
-  ) !important;
+  background: linear-gradient(to bottom, #cde2e7 0px, #051637 151px, #051637 calc(100% - 120px), #cde2e7 100%) !important;
   background-attachment: scroll !important;
 }
 
-/* 3. 不要な背景レイヤーを隠す */
-.dance-page-body .bg-gradient,
-.dance-page-body .video-page {
-  display: none !important;
-}
-
+/* 3. コンテンツ全体の押し下げ */
 .dance-page-body .video-content {
-  padding-top: 100px !important; /* 数値を大きくするとさらに下がります */
+  padding-top: 160px !important; /* ページトップからの距離を大幅に確保 */
   display: flex;
   flex-direction: column;
   align-items: center;
+  position: relative;
+  z-index: 10;
 }
 
-/* 4. タイトル（ダンス）の位置と装飾 */
-.dance-main-title {
-  margin: 60px 0 30px !important; /* 上の余白(60px)を増やして全体を下へ */
-  font-size: clamp(40px, 5vw, 64px) !important; /* clampでサイズを底上げ */
-  letter-spacing: 0.1em;
-  font-weight: 800;
-  text-shadow: 0 4px 10px rgba(0,0,0,0.3);
-  color: #fff
+/* 4. タイトル（ダンス）の巨大化 */
+.dance-page-body .dance-main-title {
+  display: block !important;
+  font-size: 90px !important; /* 文字サイズを大幅アップ */
+  font-weight: 900 !important;
+  margin: 0 0 60px 0 !important; /* 文字と動画の間の余白 */
+  color: #ffffff !important;
+  text-align: center !important;
+  letter-spacing: 0.15em !important;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.5) !important;
+  font-family: "fot-tsukuardgothic-std", sans-serif;
 }
 
-/* 5. 動画ステージの設定 */
+/* 5. 動画ステージ */
 .theater-stage.no-gaku {
-  width: min(820px, 86vw);
-  margin: 50px auto !important;
+  width: min(880px, 90vw) !important;
+  margin: 0 auto 60px !important;
   padding: 0;
   background: none;
   position: relative;
-  margin-top: 40px !important;
-}
-
-.theater-stage.no-gaku::after {
-  display: none !important;
 }
 
 .theater-stage.no-gaku .video-player {
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 16px;
-  box-shadow: 0 18px 40px rgba(0,0,0,.35);
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
 }
 
-/* 6. テキストブロック（Rougelatte 等） */
+/* 6. テキストブロック */
 .dance-text-block {
   width: min(820px, 86vw);
-  margin: 30px auto 100px;
+  margin: 40px auto 100px;
   text-align: left;
 }
 
 .dance-text-block .note-title {
-  font-size: 1.8rem;
-  margin-bottom: 15px;
+  font-size: 2.2rem;
+  margin-bottom: 20px;
   color: #ffffff;
 }
 
 .dance-text-block .note-desc {
-  font-size: 1rem;
-  line-height: 1.8;
+  font-size: 1.1rem;
+  line-height: 1.9;
   color: #f0f0f0;
 }
 
-.ticket-back {
-  display: inline-block;
-  margin: 28px auto 0;
-  background: transparent;
-  border: 0;
-  text-decoration: none;
-  transition: transform 0.3s ease, filter 0.3s ease;
-}
-
-.ticket-back img { width: min(720px, 112vw); height: auto; display: block; }
-
-.ticket-back:hover { transform: translateY(-5px); filter: brightness(1.2); }
-.ticket-back:active { transform: translateY(-1px); filter: brightness(1.0); }
-
 /* ==========================================================================
-   10. Components (Tickets / Stars / Special Effects)
+   COMPONENTS & EFFECTS (共通パーツ)
    ========================================================================== */
 
-/* Ticket Back Button */
+/* チケット戻るボタン */
 .ticket-back {
-  display: inline-block;
-  margin: 28px auto 0;
-  background: transparent;
-  border: 0;
-  text-decoration: none;
-  transition: transform 0.3s ease, filter 0.3s ease;
-}
-
-.ticket-back img { width: min(720px, 112vw); height: auto; display: block; }
-
-.ticket-back:hover { transform: translateY(-5px); filter: brightness(1.2); }
-.ticket-back:active { transform: translateY(-1px); filter: brightness(1.0); }
-
-/* Snowdome Styling */
-.snowdome {
-  width: min(350px, 45vw);
-  aspect-ratio: 1 / 1;
-  border-radius: 999px;
-  position: relative;
-  overflow: hidden;
-  backdrop-filter: blur(4px);
-  margin-left: -50px;
-}
-
-.snowdome-video { width: 100%; height: 100%; object-fit: cover; display: block; transform: translateZ(0); }
-.snowdome-video::-webkit-media-controls { display: none !important; }
-
-/* ==========================================================================
-   12. Overrides & Specific Fixes
-   ========================================================================== */
-.video-2col .video-left { align-items: flex-start !important; text-align: left !important; margin-left: 0 !important; padding-left: 0 !important; }
-.video-2col .video-left .work-title,
-.video-2col .video-right .video-work-title { text-align: left !important; width: 100% !important; margin-left: 0 !important; padding-left: 0 !important; }
-.video-2col .video-left .yt-side-block,
-.video-2col .video-right .video-desc { text-align: justify !important; margin-left: 0 !important; padding-left: 0 !important; }
-
-/* Transition Helpers */
-.page-flash { position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0; background: rgba(255,255,255,0); mix-blend-mode: screen; }
-.is-transitioning { cursor: progress; }
-.is-transitioning .scroller { pointer-events: none; }
-.film.is-shutter { filter: brightness(.92) saturate(.98); }
-.film-item.is-expose { filter: brightness(1.06) contrast(1.02) saturate(1.02); }
-
-/* --- 流れ星のアニメーション本体 --- */
-@keyframes animate {
-  0% {
-    transform: rotate(315deg) translateX(0);
-    opacity: 0;
-  }
-  70% {
-    opacity: 1;
-  }
-  100% {
-    transform: rotate(315deg) translateX(-1000px);
-    opacity: 0;
-  }
-}
-
-/* --- チケットボタン（ticket2.png）の調整 --- */
-.ticket-back {
-  display: inline-block;
-  margin: 40px auto 100px; /* 下に余白を多めに取る */
-  cursor: pointer;
+  display: inline-block !important;
+  margin: 40px auto 120px !important;
   transition: transform 0.3s ease;
+  cursor: pointer;
 }
 
 .ticket-back img {
-  width: min(600px, 95vw); /* サイズはお好みで調整してください */
+  width: min(600px, 90vw) !important;
   height: auto;
 }
 
-.ticket-back:hover {
-  transform: scale(1.05); /* ホバーで少し大きく */
-}
+.ticket-back:hover { transform: scale(1.05); }
 
-/* ==========================================================================
-   流れ星 統合版（どのページでも動く設定）
-   ========================================================================== */
+/* 流れ星アニメーション */
 @keyframes shooting-animate {
-  0% {
-    transform: rotate(315deg) translateX(0);
-    opacity: 0;
-  }
-  70% {
-    opacity: 1;
-  }
-  100% {
-    transform: rotate(315deg) translateX(-1000px);
-    opacity: 0;
-  }
+  0% { transform: rotate(315deg) translateX(0); opacity: 0; }
+  70% { opacity: 1; }
+  100% { transform: rotate(315deg) translateX(-1000px); opacity: 0; }
 }
 
 .shooting-stars {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  z-index: 0; /* 背景に配置。もし消えたら 0 か 1 に上げてください */
-  pointer-events: none;
-  overflow: hidden;
+  top: 0; left: 0; width: 100%; height: 100vh;
+  z-index: 0; pointer-events: none; overflow: hidden;
 }
 
 .shooting-stars span {
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  background: #fff;
-  border-radius: 50%;
-  box-shadow: 0 0 10px #fff, 0 0 20px #fff;
-  animation: shooting-animate 3s linear infinite;
-  opacity: 0;
+  position: absolute; width: 4px; height: 4px; background: #fff;
+  border-radius: 50%; box-shadow: 0 0 10px #fff;
+  animation: shooting-animate 3s linear infinite; opacity: 0;
 }
 
 .shooting-stars span::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 300px;
-  height: 1px;
+  content: ''; position: absolute; top: 50%; width: 300px; height: 1px;
   background: linear-gradient(90deg, #fff, transparent);
 }
 
-/* 各星の配置（ここがないと一箇所に固まります） */
+/* 星の配置 */
 .shooting-stars span:nth-child(1) { top: 10%; left: 80%; animation-delay: 0s; }
 .shooting-stars span:nth-child(2) { top: 20%; left: 40%; animation-delay: 1s; }
 .shooting-stars span:nth-child(3) { top: 0%; left: 100%; animation-delay: 2s; }
 .shooting-stars span:nth-child(4) { top: 15%; left: 90%; animation-delay: 1.5s; }
 .shooting-stars span:nth-child(5) { top: 30%; left: 50%; animation-delay: 3s; }
-.shooting-stars span:nth-child(6) { top: 40%; left: 20%; animation-delay: 0.5s; }
-.shooting-stars span:nth-child(7) { top: 5%; left: 70%; animation-delay: 4s; }
-.shooting-stars span:nth-child(8) { top: 25%; left: 30%; animation-delay: 2.5s; }
-.shooting-stars span:nth-child(9) { top: 50%; left: 90%; animation-delay: 1.2s; }
-.shooting-stars span:nth-child(10) { top: 0%; left: 20%; animation-delay: 5s; }
 
-.video-content, 
-.dance-text-block, 
-.theater-stage,
-.ticket-back {
-  position: relative; 
-  z-index: 10; /* 星(-1)や背景(-2)よりずっと手前へ */
-}
+/* ==========================================================================
+   HOME PAGE (HOME画面専用)
+   ========================================================================== */
 
-/* 共通の準備中スタイル */
-.sticker.coming-soon {
-  filter: brightness(0.4) grayscale(0.3);
-  cursor: default !important;
-}
-
-/* ホバー時に明るくなるエフェクトなどを無効化 */
-.sticker.coming-soon:hover {
-  filter: brightness(0.4) grayscale(0.3) !important;
-  opacity: 1 !important;
-  transform: none !important; /* 他のJS等で動く場合も止める */
-}
-
-/* 「Coming soon...」というテキストを画像の上に重ねる（任意） */
-.sticker.coming-soon::after {
-  content: "Coming soon...";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color: #ffffff;
-  font-family: "fot-tsukuardgothic-std", sans-serif;
-  font-size: 14px;
-  font-weight: bold;
-  letter-spacing: 0.1em;
-  text-shadow: 0 0 8px rgba(0,0,0,0.8);
-  white-space: nowrap;
-  opacity: 0.8;
-}
-
-.viewport.edit .sticker.coming-soon {
-  pointer-events: auto !important;
-  cursor: move !important;
-}
-
-.viewport:not(.edit) .sticker.coming-soon {
-  pointer-events: none;
-}
-
-/* --- 既存のコードの末尾、@mediaが始まる手前あたりから下をこれに差し替え --- */
-
-/* 1. 全ページ共通の基本設定 */
-html, body {
-  overflow-x: hidden;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-}
-
-/* 2. ホーム画面（viewportがあるページ）専用：JSでの縮小を助ける設定 */
 .viewport {
   height: 100vh !important;
   display: flex;
@@ -1069,36 +895,17 @@ html, body {
 
 .stage {
   position: absolute;
-  left: 0;
-  top: 0;
-  width: 100vw;  /* 横幅を固定 */
-  height: 100vh; /* 高さを固定 */
+  left: 0; top: 0; width: 100vw; height: 100vh;
   transform-origin: top left;
-  background: transparent; 
   overflow: visible !important;
 }
 
-/* --- ホームページのメイン画像（web.png）の調整 --- */
-.m-sticker img, 
-.mobile-stickers img {
-  /* 画面の高さ（vh）を基準に制限をかけると、スクロールせずに収まりやすくなります */
-  max-height: 85vh !important; 
-  width: auto !important;      /* 横幅を自動にして比率を維持 */
-  max-width: 90% !important;   /* 左右に少し余白を持たせる */
-  object-fit: contain !important; /* 枠内にきれいに収める */
-  display: block;
-  margin: 0 auto;              /* 中央寄せ */
-}
+/* ステッカー共通設定 */
+.sticker { position: absolute; z-index: 2; }
+.sticker.coming-soon { filter: brightness(0.4) grayscale(0.3); cursor: default !important; }
 
-/* もし特定のクラス（例：web-png）がついている場合はそちらを指定 */
-img[src*="web.png"] {
-  max-height: 80vh !important;
-  width: auto !important;
-  margin: 0 auto;
-}
-
-/* 背景画像強制表示用 */
-#viewport #stage .bg {
+/* 背景画像(web.png)の強制表示 */
+#stage .bg {
   visibility: visible !important;
   opacity: 1 !important;
   background-image: url("../assets/web.png") !important;
@@ -1107,11 +914,9 @@ img[src*="web.png"] {
   width: 100% !important;
   height: 100% !important;
   position: absolute !important;
-  top: 0 !important;
-  left: 0 !important;
+  top: 0 !important; left: 0 !important;
   z-index: -1 !important;
 }
-
 /* 3. スマホ・タブレット（共通）のレスポンシブ設定 */
 @media (max-width: 900px) {
   
