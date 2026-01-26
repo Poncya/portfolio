@@ -66,7 +66,7 @@ html, body {
   left: 0;
   /* width/height は指定せず、JSの stage.style に任せるのが今のスクリプトの仕様です */
   z-index: 1;
-  background-image: url("../assets/web.png");
+  background-image: url("../assets/web.png") !important;
   background-repeat: no-repeat;
   background-position: 0 0;
   background-size: 100% 100%; 
