@@ -1485,3 +1485,32 @@ img[src*="web.png"] {
     text-align: justify !important;
     white-space: normal !important;
   }
+
+  /* --- 1. PC/タブレット画面（幅が広い時）の設定 --- */
+@media screen and (min-width: 769px) {
+  .mobile-stickers {
+    display: none !important; /* スマホ用エリアを完全に隠す */
+  }
+  .stage {
+    display: block !important; /* PC用ステージを表示 */
+  }
+}
+
+/* --- 2. スマホ画面（幅が狭い時）の設定 --- */
+@media screen and (max-width: 768px) {
+  .mobile-stickers {
+    display: flex !important;  /* スマホ用エリアを表示 */
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 40px 0;
+  }
+  .stage {
+    display: none !important; /* PC用ステージを完全に隠す */
+  }
+  
+  /* スマホの背景が真っ白にならないように設定 */
+  body {
+    background-color: #cde2e7; /* ノートの地の色に近い色を設定 */
+  }
+}
