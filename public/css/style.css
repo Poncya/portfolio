@@ -65,7 +65,7 @@ html, body {
   top: 0;
   left: 0;
   /* width/height は指定せず、JSの stage.style に任せるのが今のスクリプトの仕様です */
-  z-index: 1;
+  z-index: -1 !important;
   background-image: url("../assets/web.png") !important;
   background-repeat: no-repeat;
   background-position: 0 0;
@@ -1058,6 +1058,8 @@ html, body {
   width: 100vw;  /* 横幅を固定 */
   height: 100vh; /* 高さを固定 */
   transform-origin: top left;
+  background: transparent; 
+  overflow: visible !important;
 }
 
 /* --- ホームページのメイン画像（web.png）の調整 --- */
@@ -1078,10 +1080,6 @@ img[src*="web.png"] {
   width: auto !important;
   margin: 0 auto;
 }
-
-
-
-
 
 
 /* 3. スマホ・タブレット（共通）のレスポンシブ設定 */
