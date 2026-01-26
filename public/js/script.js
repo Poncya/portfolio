@@ -76,7 +76,7 @@ window.addEventListener("DOMContentLoaded", () => {
     layout();
     requestAnimationFrame(layout);
   });
-  img.src = "/assets/web.png";
+  img.src = "public/assets/web.png";
 
   if (img.complete) {
     layout();

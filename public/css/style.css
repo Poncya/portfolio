@@ -64,22 +64,12 @@ html, body {
   position: absolute; 
   top: 0;
   left: 0;
-  
-  /* 画面全体(vw)ではなく、親要素(.stage)に対して100%にする */
-  width: 100%;
-  height: 100%;
-  
+  /* width/height は指定せず、JSの stage.style に任せるのが今のスクリプトの仕様です */
   z-index: 1;
   background-image: url("../assets/web.png");
   background-repeat: no-repeat;
-  
-  /* 中央固定ではなく、左上(0,0)を基準にする（ステッカーの座標系と合わせる） */
   background-position: 0 0;
-  
-  /* containではなく100% 100%にする。
-     もし画像が歪む場合は、後述のJS側の設定、またはimgタグ化が必要です */
   background-size: 100% 100%; 
-  
   pointer-events: none;
 }
 
@@ -800,20 +790,12 @@ html:has(.dance-page-body) body {
 
 /* 4. タイトル（ダンス）の位置と装飾 */
 .dance-main-title {
-  color: #fff !important;
-  text-align: center !important;
-  margin: 0 !important;
-  font-size: 3rem;
-  font-weight: bold;
-  display: block !important;
-
-  /* 位置の調整：ここを増減させて調整 */
-  padding-top: 60px !important; 
-  padding-bottom: 20px !important;
-
-  /* 固定高さを解除 */
-  height: auto !important;
-  line-height: 1.5 !important;
+  margin: 8px 0 18px;
+  font-size: clamp(26px, 3.2vw, 42px);
+  letter-spacing: .06em;
+  color: rgba(255,255,255,.92);
+  text-align: center;
+  font-family: "fot-tsukuardgothic-std", sans-serif;
 }
 
 /* 5. 動画ステージの設定 */
