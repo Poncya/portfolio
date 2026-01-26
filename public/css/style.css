@@ -70,7 +70,7 @@ html, body {
   height: 100%;
   
   z-index: 1;
-  background-image: url("/assets/web.png");
+  background-image: url("../assets/web.png");
   background-repeat: no-repeat;
   
   /* 中央固定ではなく、左上(0,0)を基準にする（ステッカーの座標系と合わせる） */
@@ -607,7 +607,7 @@ body.video-bg {
   position: absolute;
   inset: 0;
   z-index: 2;
-  background: url("/assets/gaku.png") center / contain no-repeat;
+  background: url("../assets/gaku.png") center / contain no-repeat;
   pointer-events: none;
 }
 
@@ -1157,7 +1157,7 @@ img[src*="web.png"] {
 
   .viewport {
     /* 1. 背景をスマホ用に差し替え */
-    background-image: url('/assets/sumaho.png') !important;
+    background-image: url('../assets/sumaho.png') !important;
     background-size: cover; /* 画面全体を覆う */
     background-position: center top;
     height: 100dvh; /* 画面の高さにぴったり合わせる */
