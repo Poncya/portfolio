@@ -771,7 +771,8 @@ html:has(.dance-page-body) body {
   overflow-y: auto !important;
   overflow-x: hidden !important;
   box-sizing: border-box;
-
+  padding-top: 5vh !important;
+  /* 背景グラデーション設定 */
   background: linear-gradient(
     to bottom, 
     #cde2e7 0px, 
@@ -802,6 +803,7 @@ html:has(.dance-page-body) body {
   letter-spacing: 0.1em;
   font-weight: 800;
   text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  color: #fff
 }
 
 /* 5. 動画ステージの設定 */
@@ -812,7 +814,6 @@ html:has(.dance-page-body) body {
   background: none;
   position: relative;
   margin-top: 40px !important;
-  margin-bottom: 40px !important;
 }
 
 .theater-stage.no-gaku::after {
@@ -1463,15 +1464,15 @@ img[src*="web.png"] {
   }
 
   .dance-page-body .dance-main-title {
-  font-size: 90px !important; 
-  margin: 0 0 50px 0 !important; /* 下の余白を50pxに固定 */
-  
-  letter-spacing: 0.15em;
+  font-size: 80px !important; /* 確実に大きくするために固定値を指定 */
   font-weight: 900;
+  margin-bottom: 50px !important; /* 文字と動画の間の距離 */
   color: #ffffff;
   text-align: center;
-  text-shadow: 0 4px 15px rgba(0,0,0,0.5);
   font-family: "fot-tsukuardgothic-std", sans-serif;
+  letter-spacing: 0.15em;
+  /* 文字の影を強くして視認性をアップ */
+  text-shadow: 0 0 20px rgba(0,0,0,0.5), 0 0 10px rgba(0,0,0,0.3);
 }
 
   /* --- チケット：絶対命令 --- */
