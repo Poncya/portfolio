@@ -47,31 +47,29 @@ window.addEventListener("DOMContentLoaded", () => {
   const img = new Image();
 
   function layout() {
-    // 1. 画像が読み込めていなくても、制作時のサイズを強制的に使う
     const iw = 1440; 
     const ih = 900; 
 
-    // 2. 土台（stage）のサイズを固定
     stage.style.width = iw + "px";
     stage.style.height = ih + "px";
 
     const vw = viewport.clientWidth;
     const vh = viewport.clientHeight;
 
-    // 3. 画面に収まるように計算（ここがズレると背景が消えて見えます）
+    // --- ここを修正 ---
     const sx = vw / iw;
     const sy = vh / ih;
-    const scale = Math.min(sx, sy); // contain (画面に必ず収める)
+    
+    // Math.min ではなく Math.max にすることで、画面の隙間を埋めるように拡大します
+    const scale = Math.max(sx, sy); 
 
     window.__stageScale = scale;
 
-    // 中央寄せの計算
     const offsetX = (vw - iw * scale) / 2;
     const offsetY = (vh - ih * scale) / 2;
 
     stage.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
 
-    // ステッカーを配置
     applyStickerStyles();
   }
 

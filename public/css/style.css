@@ -64,10 +64,12 @@ html, body {
   position: absolute;
   top: 0;
   left: 0;
-  width: 100% !important;  /* これがないと背景が消えます */
-  height: 100% !important; /* これがないと背景が消えます */
+  width: 100% !important;
+  height: 100% !important;
   background-image: url("../assets/web.png") !important;
-  background-size: contain;
+  /* contain から cover に変更 */
+  background-size: cover !important; 
+  background-position: center !important;
   background-repeat: no-repeat;
   z-index: 1;
 }
