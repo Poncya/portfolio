@@ -61,16 +61,15 @@ html, body {
 }
 
 .bg {
-  position: absolute; 
+  position: absolute;
   top: 0;
   left: 0;
-  /* width/height は指定せず、JSの stage.style に任せるのが今のスクリプトの仕様です */
-  z-index: -1 !important;
+  width: 100% !important;  /* これがないと背景が消えます */
+  height: 100% !important; /* これがないと背景が消えます */
   background-image: url("../assets/web.png") !important;
+  background-size: contain;
   background-repeat: no-repeat;
-  background-position: 0 0;
-  background-size: 100% 100%; 
-  pointer-events: none;
+  z-index: 1;
 }
 
 /* Stickers */
