@@ -41,11 +41,23 @@
       data-grad-start="#897DB2"
       data-grad-end="#897DB2">
       <div class="viewport" id="viewport">
+        <div class="mobile-stickers">
+          <a href="#about" class="m-sticker">
+            <img src="/assets/sticker-about.png" alt="about">
+          </a>
+          <a href="#hobby" class="m-sticker">
+            <img src="/assets/sticker-hobby.png" alt="hobby">
+          </a>
+          <a href="#" class="m-sticker coming-soon">
+            <img src="/assets/sticker-project.png" alt="project">
+          </a>
+        </div>
+
         <div class="stage" id="stage" data-fit="cover" style="width:100vw;height:100vh;">
           <div class="bg" id="bg" aria-hidden="true"></div>
 
           <a class="sticker" href="#about"
-             data-x="-38.770" data-y="85.034" data-w="513.474" data-h="662.388">
+             data-x="-10" data-y="85.034" data-w="513.474" data-h="680.388">
             <img src="/assets/sticker-about.png" alt="about" />
           </a>
 
@@ -54,15 +66,15 @@
             <img src="/assets/sticker-hobby.png" alt="hobby" />
           </a>
 
-          <a class="sticker" href="/project"
-             data-x="966.279" data-y="412.745" data-w="284.654" data-h="177.570">
+          <div class="sticker coming-soon"
+            data-x="966.279" data-y="412.745" data-w="284.654" data-h="177.570">
             <img src="/assets/sticker-project.png" alt="project" />
-          </a>
+          </div>
 
-          <a class="sticker" href="/job"
-             data-x="761.972" data-y="574.948" data-w="222.782" data-h="144.611">
+          <div class="sticker coming-soon"
+            data-x="761.972" data-y="574.948" data-w="222.782" data-h="144.611">
             <img src="/assets/sticker-job.png" alt="job" />
-          </a>
+          </div>
 
         </div>
       </div>
@@ -185,14 +197,52 @@
           </button>
 
           <button class="film-item pos-right" type="button"
-            data-id="trip" data-link="/hobby/trip" aria-label="Travel & Cafe">
-            <img src="/assets/hobby-travel.jpg" alt="Travel & Cafe" />
-            <span class="film-text">旅行 / カフェ巡り</span>
-          </button>
+            data-id="trip" 
+            style="pointer-events: none; cursor: default;" 
+            aria-label="Coming soon">
+            <img src="/assets/hobby-travel.jpg" alt="Coming soon" />
+            <span class="film-text">Coming soon...</span>
+        </button>
 
         </div>
       </div>
     </section>
+
+        <!-- 4画面目：Contact（※scrollerの中に置く！） -->
+<section class="screen" id="contact"
+  data-grad-start="#93c4de"
+  data-grad-end="#93c4de">
+
+  <div class="contact-wrap">
+    <h2 class="contact-title">CONTACT</h2>
+
+    <form class="contact-form" id="contactForm">
+      <label class="contact-label">
+        <span>お名前</span>
+        <input class="contact-input" type="text" name="name" required autocomplete="name" />
+      </label>
+
+      <label class="contact-label">
+        <span>メールアドレス</span>
+        <input class="contact-input" type="email" name="email" required autocomplete="email" />
+      </label>
+
+      <label class="contact-label">
+        <span>お問い合わせ内容</span>
+        <textarea class="contact-textarea" name="message" rows="6" required></textarea>
+      </label>
+
+      <div class="contact-actions">
+        <button class="contact-btn" type="submit">送信</button>
+        <p class="contact-status" id="contactStatus" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <!-- ✅ 右下の画像（必要なら） -->
+    <img class="contact-corner-img" src="/assets/starright.png" alt="" aria-hidden="true" />
+  </div>
+</section>
+
 
   </div><!-- /scroller -->
 

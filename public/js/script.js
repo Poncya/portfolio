@@ -345,6 +345,48 @@ window.addEventListener("DOMContentLoaded", () => {
   // 遷移のアニメ時間（ms）
   const TRANSITION_MS = 420;
 
+  // ===== CONTACT: フォーム送信 =====
+  const contactForm = document.getElementById("contactForm");
+  const contactStatus = document.getElementById("contactStatus");
+
+  if (contactForm) {
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const btn = contactForm.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
+      if (contactStatus) contactStatus.textContent = "送信中...";
+
+      const fd = new FormData(contactForm);
+      const payload = {
+        name: String(fd.get("name") || "").trim(),
+        email: String(fd.get("email") || "").trim(),
+        message: String(fd.get("message") || "").trim(),
+      };
+
+      try {
+        const r = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok || !data.ok) {
+          throw new Error(data.error || "送信に失敗しました。");
+        }
+
+        contactForm.reset();
+        if (contactStatus) contactStatus.textContent = "送信しました！ありがとうございます。";
+      } catch (err) {
+        if (contactStatus) contactStatus.textContent = `送信できませんでした：${err.message}`;
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+  }
+
+
   // ===== 位置クラスを付け直す（pos-left / center / right）=====
   function applyPositions(center) {
     const n = items.length;
@@ -453,7 +495,7 @@ window.addEventListener("DOMContentLoaded", () => {
       }
 
       // 中央なら：シャッ→フラッシュ→遷移
-      playShutterTransition(btn, url);
+      location.href = url;
     });
   });
 
@@ -469,4 +511,66 @@ window.addEventListener("DOMContentLoaded", () => {
   // 初期配置
   applyPositions(defaultIndex);
 })();
-  })();
+  });
+
+  function rescaleHome() {
+  const stage = document.querySelector('.stage');
+  const viewport = document.querySelector('.viewport');
+  if (window.innerWidth <= 768) {
+    const stage = document.querySelector('.stage');
+    if (stage) stage.style.transform = 'none'; // 変形をリセット
+    return; 
+  }
+  if (!stage || !viewport) return;
+
+  // 1. デザインの基準幅（PC版で制作した時の横幅）
+  // 1200pxで作っている場合は1200、1440pxなら1440に変更してください
+  const baseWidth = 1200; 
+  
+  // 2. 現在のブラウザの横幅
+  const currentWidth = window.innerWidth;
+  
+  // 3. 縮小率を計算（画面幅 / 基準幅）
+  const scale = currentWidth / baseWidth;
+
+  // 4. stage全体を縮小（左上を起点に）
+  stage.style.transformOrigin = '0 0';
+  stage.style.transform = `scale(${scale})`;
+
+  // 5. viewport（親要素）の高さを、縮小後のstageの高さに合わせる
+  // これをしないと、下に巨大な余白（紫の空間）が残ってしまいます
+  // 元の背景画像の高さが800pxだと仮定しています
+  const baseHeight = 800; 
+  viewport.style.height = (baseHeight * scale) + 'px';
+  viewport.style.width = '100vw';
+  viewport.style.overflow = 'hidden';
+}
+
+// ページ読み込み時とリサイズ時に実行
+window.addEventListener('load', rescaleHome);
+window.addEventListener('resize', rescaleHome);
+
+document.addEventListener('DOMContentLoaded', () => {
+  // .m-sticker クラスを持つリンクをすべて取得
+  const links = document.querySelectorAll('.m-sticker');
+
+  links.forEach(link => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+
+      // #から始まるページ内リンクかつ、#だけのリンク（Coming soon用）でない場合
+      if (href.startsWith('#') && href !== '#') {
+        e.preventDefault(); // パッと切り替わるのを防ぐ
+        
+        const target = document.querySelector(href);
+        if (target) {
+          // 指定した要素までスルスルと移動
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      }
+    });
+  });
+});
