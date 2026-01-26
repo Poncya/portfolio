@@ -47,9 +47,9 @@ window.addEventListener("DOMContentLoaded", () => {
   const img = new Image();
 
   function layout() {
-    const iw = img.naturalWidth;
-    const ih = img.naturalHeight;
-    if (!iw || !ih) return;
+    // web.pngの元サイズを直接指定（読み込みエラー対策）
+    const iw = img.naturalWidth || 1440; // 制作時の横幅を入れる
+    const ih = img.naturalHeight || 900; // 制作時の縦幅を入れる
 
     stage.style.width = iw + "px";
     stage.style.height = ih + "px";
@@ -57,7 +57,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const vw = viewport.clientWidth;
     const vh = viewport.clientHeight;
 
-    const fit = stage.dataset.fit || "cover";
+    const fit = stage.dataset.fit || "contain"; // coverよりcontainの方が位置がズレにくいです
     const sx = vw / iw;
     const sy = vh / ih;
     const scale = fit === "contain" ? Math.min(sx, sy) : Math.max(sx, sy);
@@ -512,43 +512,6 @@ window.addEventListener("DOMContentLoaded", () => {
   applyPositions(defaultIndex);
 })();
   });
-
-  function rescaleHome() {
-  const stage = document.querySelector('.stage');
-  const viewport = document.querySelector('.viewport');
-  if (window.innerWidth <= 768) {
-    const stage = document.querySelector('.stage');
-    if (stage) stage.style.transform = 'none'; // 変形をリセット
-    return; 
-  }
-  if (!stage || !viewport) return;
-
-  // 1. デザインの基準幅（PC版で制作した時の横幅）
-  // 1200pxで作っている場合は1200、1440pxなら1440に変更してください
-  const baseWidth = 1200; 
-  
-  // 2. 現在のブラウザの横幅
-  const currentWidth = window.innerWidth;
-  
-  // 3. 縮小率を計算（画面幅 / 基準幅）
-  const scale = currentWidth / baseWidth;
-
-  // 4. stage全体を縮小（左上を起点に）
-  stage.style.transformOrigin = '0 0';
-  stage.style.transform = `scale(${scale})`;
-
-  // 5. viewport（親要素）の高さを、縮小後のstageの高さに合わせる
-  // これをしないと、下に巨大な余白（紫の空間）が残ってしまいます
-  // 元の背景画像の高さが800pxだと仮定しています
-  const baseHeight = 800; 
-  viewport.style.height = (baseHeight * scale) + 'px';
-  viewport.style.width = '100vw';
-  viewport.style.overflow = 'hidden';
-}
-
-// ページ読み込み時とリサイズ時に実行
-window.addEventListener('load', rescaleHome);
-window.addEventListener('resize', rescaleHome);
 
 document.addEventListener('DOMContentLoaded', () => {
   // .m-sticker クラスを持つリンクをすべて取得
