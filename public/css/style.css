@@ -771,7 +771,7 @@ html:has(.dance-page-body) body {
   overflow-y: auto !important;
   overflow-x: hidden !important;
   box-sizing: border-box;
-
+  padding-top: 5vh !important;
   /* 背景グラデーション設定 */
   background: linear-gradient(
     to bottom, 
@@ -791,12 +791,11 @@ html:has(.dance-page-body) body {
 
 /* 4. タイトル（ダンス）の位置と装飾 */
 .dance-main-title {
-  margin: 8px 0 18px;
-  font-size: clamp(26px, 3.2vw, 42px);
-  letter-spacing: .06em;
-  color: rgba(255,255,255,.92);
-  text-align: center;
-  font-family: "fot-tsukuardgothic-std", sans-serif;
+  margin: 60px 0 30px !important; /* 上の余白(60px)を増やして全体を下へ */
+  font-size: clamp(40px, 5vw, 64px) !important; /* clampでサイズを底上げ */
+  letter-spacing: 0.1em;
+  font-weight: 800;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.3);
 }
 
 /* 5. 動画ステージの設定 */
@@ -806,6 +805,7 @@ html:has(.dance-page-body) body {
   padding: 0;
   background: none;
   position: relative;
+  margin-top: 40px !important;
 }
 
 .theater-stage.no-gaku::after {
