@@ -449,88 +449,84 @@ html, body {
 /* ==========================================================================
    6. CONTACT Section
    ========================================================================== */
-#contact {
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
+/* --- CONTACT セクション完全修正版 --- */
 
 .contact-wrap {
-  width: min(600px, 90%);
+  position: relative;
+  z-index: 10;
+  width: min(500px, 90%);
   margin: 0 auto;
-  padding: 60px 0;
+  padding-top: 10vh; /* 上に余裕を持たせる */
 }
 
-/* タイトルスタイル */
-.video-title {
-  margin-bottom: 40px;
-  font-size: clamp(26px, 3.2vw, 42px);
-  letter-spacing: .06em;
-  color: rgba(255,255,255,.92);
+.contact-title {
+  font-size: 3rem;
+  color: #fff;
   text-align: center;
-  font-family: "fot-tsukuardgothic-std", sans-serif;
+  margin-bottom: 2rem;
+  letter-spacing: 0.1em;
 }
 
-/* 入力エリアのラベル（最初の .contact-status を適用） */
-.contact-status {
-  font-weight: 700;
-  opacity: .9;
-  color: rgba(255,255,255,.92);
-  margin-bottom: 8px;
+/* フォームの背景を「透ける黒」にして文字を見やすくする */
+.contact-form {
+  background: rgba(0, 0, 0, 0.2); /* ほんのり暗くして文字を浮かせる */
+  padding: 30px;
+  border-radius: 20px;
+  backdrop-filter: blur(5px); /* 背景を少しぼかして高級感を出す */
+}
+
+.contact-item {
+  margin-bottom: 20px;
+}
+
+.contact-label {
   display: block;
+  color: #fff;
+  font-weight: bold;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
 }
 
-/* 入力フォームの基本スタイル */
+/* 入力欄を最初の黒っぽい透け感に戻す */
 .contact-input,
 .contact-textarea {
   width: 100%;
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.3);
-  color: rgba(255, 255, 255, 0.92);
-  padding: 12px 18px;
-  border-radius: 12px; /* 入力欄は使いやすさのため少し角丸を抑える */
-  font-family: inherit;
-  margin-bottom: 20px;
+  border-radius: 10px;
+  padding: 12px;
+  color: #fff;
+  font-size: 1rem;
   outline: none;
 }
 
-.contact-input:focus,
-.contact-textarea:focus {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.6);
-}
-
-/* 送信ボタン：一番最初のプログラムの指定をそのまま適用 */
-.contact-btn-main {
-  background: rgba(255,255,255,.92);
-  color: rgba(10,10,12,.92);
-  font-weight: 800;
-  letter-spacing: .06em;
-  padding: 12px 24px;
-  border-radius: 999px; /* 完全な丸 */
-  cursor: pointer;
+/* 送信ボタン（一番最初のデザインを復元） */
+.contact-btn {
+  background: #fff; /* パキッとした白 */
+  color: #333;
   border: none;
-  transition: transform 0.2s, opacity 0.2s;
+  padding: 10px 30px;
+  border-radius: 999px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s;
 }
 
-.contact-btn-main:hover {
-  transform: translateY(-2px);
-  opacity: 0.9;
+.contact-btn:active {
+  transform: scale(0.95);
 }
 
-/* 右下の星画像 */
-.contact-corner-img {
-  position: absolute;
-  right: clamp(12px, 3vw, 40px);
-  bottom: clamp(12px, 3vw, 40px);
-  width: clamp(80px, 12vw, 160px);
-  height: auto;
-  pointer-events: none;
-  z-index: 2;
+.contact-footer {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 10px;
 }
 
+.contact-status {
+  font-size: 0.85rem;
+  font-weight: bold;
+}
 /* ==========================================================================
    7. VIDEO BASE Section (Work Pages)
    ========================================================================== */
