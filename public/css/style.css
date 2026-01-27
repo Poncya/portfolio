@@ -525,7 +525,6 @@ html, body {
   outline: none;
   box-sizing: border-box; /* 必須：パディングを含めた幅計算にする */
   display: block;
-  border: 2px solid red !important;
 }
 
 #contact textarea.contact-input-modern {
