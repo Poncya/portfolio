@@ -196,37 +196,34 @@
     </section>
 
     <section class="screen" id="contact" data-grad-start="#93c4de" data-grad-end="#93c4de">
-  <div class="contact-wrap">
-    <h2 class="contact-title">CONTACT</h2>
+  <div class="contact-wrap-horizontal">
+    <h2 class="hobby-title">CONTACT</h2>
 
-    <form class="contact-form" id="contactForm">
+    <form class="contact-form-horizontal" id="contactForm">
       <input type="hidden" name="accessKey" value="sf_4n1c07a6k21ilcdn3f5ihh43">
-      <input type="hidden" name="subject" value="ポートフォリオからのお問い合わせ">
-
-      <div class="contact-fields">
-        <div class="contact-item">
-          <label class="contact-label">お名前</label>
+      
+      <div class="contact-inputs-row">
+        <div class="contact-field-item">
+          <label class="contact-status">お名前</label>
           <input class="contact-input" type="text" name="name" required />
         </div>
         
-        <div class="contact-item">
-          <label class="contact-label">メールアドレス</label>
+        <div class="contact-field-item">
+          <label class="contact-status">メールアドレス</label>
           <input class="contact-input" type="email" name="email" required />
-        </div>
-        
-        <div class="contact-item">
-          <label class="contact-label">お問い合わせ内容</label>
-          <textarea class="contact-textarea" name="message" rows="5" required></textarea>
         </div>
       </div>
 
+      <div class="contact-field-item">
+        <label class="contact-status">お問い合わせ内容</label>
+        <textarea class="contact-textarea" name="message" rows="4" required></textarea>
+      </div>
+
       <div class="contact-footer">
-        <button class="contact-btn" type="submit">送信</button>
-        <p class="contact-status" id="contactStatus"></p>
+        <button class="contact-btn-main" type="submit">送信</button>
+        <p class="contact-status-msg" id="contactStatus"></p>
       </div>
     </form>
-    
-    <img class="contact-corner-img" src="public/assets/starright.png" alt="" />
   </div>
 </section>
 

@@ -1444,25 +1444,66 @@ html, body {
   .stage {
     display: block !important; /* PC用ステージを表示 */
   }
+  .contact-wrap-horizontal {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 60px; /* タイトルとフォームの間隔 */
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-top: 15vh;
+  }
+
+  /* フォームを横長の長方形にする */
+  .contact-form-horizontal {
+    flex: 1; /* 残りの幅をすべて使う */
+    background: rgba(0, 0, 0, 0.15);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+  }
+
+  /* 名前とメールアドレスを横並びにする */
+  .contact-inputs-row {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+  }
+
+  .contact-field-item {
+    flex: 1;
+    margin-bottom: 20px;
+  }
 }
 
-/* --- 2. スマホ画面（幅が狭い時）の設定 --- */
-@media screen and (max-width: 768px) {
-  .mobile-stickers {
-    display: flex !important;  /* スマホ用エリアを表示 */
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    padding: 40px 0;
-  }
-  .stage {
-    display: none !important; /* PC用ステージを完全に隠す */
-  }
-  
-  /* スマホの背景が真っ白にならないように設定 */
-  body {
-    background-color: #cde2e7; /* ノートの地の色に近い色を設定 */
-  }
+/* 共通パーツのスタイル */
+.contact-status {
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.contact-input, .contact-textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  outline: none;
+}
+
+.contact-btn-main {
+  background: #fff;
+  color: #333;
+  font-weight: 800;
+  padding: 12px 40px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
 }
 
 /* ==========================================================================
@@ -1506,5 +1547,16 @@ html, body {
   .m-sticker img {
     width: 100% !important;
     height: auto !important;
+  }
+
+  .contact-wrap-horizontal {
+    padding: 40px 20px;
+  }
+  .contact-inputs-row {
+    display: block;
+  }
+  .hobby-title {
+    text-align: center;
+    margin-bottom: 30px;
   }
 }
