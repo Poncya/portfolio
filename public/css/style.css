@@ -476,29 +476,36 @@ html, body {
 }
 
 .contact-form {
-  position: relative;
-  z-index: 1;
-  width: min(920px, 92vw);
-  background: rgba(10,10,12,.92);
-  padding: clamp(18px, 3.2vw, 34px);
-  border-radius: 18px;
-  display: grid;
-  gap: 14px;
+  background: rgba(255, 255, 255, 0.05); /* ほんの少しだけ明るい枠を作る */
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.contact-label { display: grid; gap: 8px; font-weight: 700; letter-spacing: .04em; }
+.contact-label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #ffffff; /* ラベルの文字を白にしてハッキリさせる */
+  font-size: 14px;
+  font-weight: bold;
+}
 
 .contact-input,
 .contact-textarea {
-  display: block;
-  width: 100%;
-  border: 1px solid rgba(255,255,255,.18);
-  background: rgba(255,255,255,.06);
-  color: rgba(255,255,255,.92);
-  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1); /* 入力エリアを少し明るく */
+  border: 1px solid rgba(255, 255, 255, 0.3); /* 境界線を白っぽく */
+  color: #ffffff; /* 入力する文字を白に */
   padding: 12px;
-  font: inherit;
+  border-radius: 8px;
   outline: none;
+  transition: border-color 0.3s;
+}
+
+.contact-input:focus,
+.contact-textarea:focus {
+  border-color: #93C4DE; 
+  background: rgba(255, 255, 255, 0.15);
 }
 
 .contact-textarea { min-height: 140px; resize: vertical; }
@@ -517,7 +524,10 @@ html, body {
   cursor: pointer;
 }
 
-.contact-status { font-weight: 700; opacity: .9; }
+.contact-status { 
+  font-weight: bold;
+  margin-left: 15px;
+  color: #90ee90; }
 
 .contact-corner-img {
   position: absolute;
