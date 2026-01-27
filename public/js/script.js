@@ -355,45 +355,33 @@ window.addEventListener("DOMContentLoaded", () => {
   const TRANSITION_MS = 420;
 
   // ===== CONTACT: フォーム送信 =====
-  const contactForm = document.getElementById("contactForm");
-  const contactStatus = document.getElementById("contactStatus");
+  const contactForm = document.getElementById('contactForm');
+const contactStatus = document.getElementById('contactStatus');
 
-  if (contactForm) {
-    contactForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
+contactForm.addEventListener('submit', async (e) => {
+  e.preventDefault(); // ページ遷移を止める
+  contactStatus.textContent = '送信中...';
 
-      const btn = contactForm.querySelector('button[type="submit"]');
-      if (btn) btn.disabled = true;
-      if (contactStatus) contactStatus.textContent = "送信中...";
+  const formData = new FormData(contactForm);
+  const data = Object.fromEntries(formData.entries());
 
-      const fd = new FormData(contactForm);
-      const payload = {
-        name: String(fd.get("name") || "").trim(),
-        email: String(fd.get("email") || "").trim(),
-        message: String(fd.get("message") || "").trim(),
-      };
-
-      try {
-        const r = await fetch("/api/contact", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-
-        const data = await r.json().catch(() => ({}));
-        if (!r.ok || !data.ok) {
-          throw new Error(data.error || "送信に失敗しました。");
-        }
-
-        contactForm.reset();
-        if (contactStatus) contactStatus.textContent = "送信しました！ありがとうございます。";
-      } catch (err) {
-        if (contactStatus) contactStatus.textContent = `送信できませんでした：${err.message}`;
-      } finally {
-        if (btn) btn.disabled = false;
-      }
+  try {
+    const response = await fetch('https://api.staticforms.xyz/submit', {
+      method: 'POST',
+      body: JSON.stringify(data),
+      headers: { 'Content-Type': 'application/json' }
     });
+
+    if (response.ok) {
+      contactStatus.textContent = 'お問い合わせありがとうございます。送信完了しました！';
+      contactForm.reset();
+    } else {
+      contactStatus.textContent = 'エラーが発生しました。時間を置いて再度お試しください。';
+    }
+  } catch (error) {
+    contactStatus.textContent = '通信エラーが発生しました。';
   }
+});
 
 
   // ===== 位置クラスを付け直す（pos-left / center / right）=====
