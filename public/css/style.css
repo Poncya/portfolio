@@ -447,56 +447,107 @@ html, body {
 .film-item:focus-visible { outline: 3px solid rgba(255,255,255,.65); outline-offset: 4px; }
 
 /* ==========================================================================
-   6. CONTACT Section (決定版：フォント・向き・配置を固定)
+   6. CONTACT Section (最終修正版：左寄せ・ズレ解消)
    ========================================================================== */
 
-#contact .contact-container {
+#contact {
+  min-height: 100vh;
   display: flex;
-  flex-direction: column; 
-  align-items: center; 
+  align-items: center;    
   justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+#contact .contact-container {
   width: 90%;
-  max-width: 800px;
+  max-width: 900px; /* フォームの最大幅 */
   margin: 0 auto;
   z-index: 10;
+  display: block; /* 中央寄せを解除して縦に並べる */
 }
 
 #contact .contact-title-side {
-  writing-mode: horizontal-tb !important; /* 横書き強制 */
-  font-family: "fot-tsukuardgothic-std", sans-serif !important; /* フォント強制 */
+  writing-mode: horizontal-tb !important;
+  font-family: "fot-tsukuardgothic-std", sans-serif !important;
   font-size: clamp(32px, 4vw, 48px) !important;
   color: #ffffff !important;
-  margin-bottom: 40px !important;
-  text-align: center !important;
+  margin-bottom: 30px !important;
+  text-align: left !important; /* 左寄せに変更 */
   letter-spacing: 0.1em;
   font-weight: 800;
-  display: block !important;
+  display: block;
 }
 
 #contact .contact-form-modern {
   width: 100%;
   background: rgba(0, 0, 0, 0.2); 
-  padding: clamp(20px, 5vw, 50px);
+  padding: clamp(25px, 5vw, 50px);
   border-radius: 30px;
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.1);
+  box-sizing: border-box; /* これがないと枠線がズレます */
 }
 
-/* お名前・メールの横並び (PCのみ) */
+/* お名前・メールの横並び */
 @media screen and (min-width: 769px) {
   #contact .contact-row {
     display: flex; 
     gap: 30px;
+    margin-bottom: 5px;
   }
 }
 
-/* 入力欄とラベルのフォントも一括強制 */
-#contact .contact-label-white,
-#contact .contact-input-modern,
-#contact .contact-btn-white {
+.contact-group {
+  flex: 1;
+  margin-bottom: 25px;
+  text-align: left;
+}
+
+.contact-label-white {
+  display: block;
+  color: #ffffff;
+  font-weight: 700;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
   font-family: "fot-tsukuardgothic-std", sans-serif !important;
 }
 
+/* 入力ボックスのカクカク（ズレ）を直す設定 */
+#contact .contact-input-modern {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  padding: 15px;
+  color: #fff;
+  font-family: "fot-tsukuardgothic-std", sans-serif !important;
+  outline: none;
+  box-sizing: border-box; /* 必須：パディングを含めた幅計算にする */
+  display: block;
+}
+
+#contact textarea.contact-input-modern {
+  resize: none; /* 勝手に大きくならないように固定 */
+}
+
+.contact-btn-white {
+  background: #ffffff;
+  color: #333;
+  font-weight: 800;
+  padding: 14px 60px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-family: "fot-tsukuardgothic-std", sans-serif !important;
+  transition: transform 0.2s, background-color 0.2s;
+  display: inline-block;
+}
+
+.contact-btn-white:hover {
+  transform: translateY(-2px);
+  background-color: #f0f0f0;
+}
 /* ==========================================================================
    7. VIDEO BASE Section (Work Pages)
    ========================================================================== */
