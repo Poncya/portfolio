@@ -359,29 +359,37 @@ window.addEventListener("DOMContentLoaded", () => {
 const contactStatus = document.getElementById('contactStatus');
 
 contactForm.addEventListener('submit', async (e) => {
-  e.preventDefault(); // ページ遷移を止める
-  contactStatus.textContent = '送信中...';
+      e.preventDefault();
+      
+      contactStatus.textContent = '送信中...';
+      contactStatus.style.color = '#fff';
 
-  const formData = new FormData(contactForm);
-  const data = Object.fromEntries(formData.entries());
+      // FormDataをそのまま送る設定に変更
+      const formData = new FormData(contactForm);
 
-  try {
-    const response = await fetch('https://api.staticforms.xyz/submit', {
-      method: 'POST',
-      body: JSON.stringify(data),
-      headers: { 'Content-Type': 'application/json' }
+      try {
+        const response = await fetch('https://api.staticforms.xyz/submit', {
+          method: 'POST',
+          body: formData, // JSON.stringifyをやめて直接送る
+          // headers の指定もブラウザに任せるため削除
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          contactStatus.textContent = 'ありがとうございます。送信が完了しました！';
+          contactStatus.style.color = '#90ee90';
+          contactForm.reset();
+        } else {
+          // エラー内容を詳しく出す
+          contactStatus.textContent = 'エラー: ' + result.message;
+          contactStatus.style.color = '#ffcccb';
+        }
+      } catch (error) {
+        contactStatus.textContent = '通信エラーが発生しました。';
+        contactStatus.style.color = '#ffcccb';
+      }
     });
-
-    if (response.ok) {
-      contactStatus.textContent = 'お問い合わせありがとうございます。送信完了しました！';
-      contactForm.reset();
-    } else {
-      contactStatus.textContent = 'エラーが発生しました。時間を置いて再度お試しください。';
-    }
-  } catch (error) {
-    contactStatus.textContent = '通信エラーが発生しました。';
-  }
-});
 
 
   // ===== 位置クラスを付け直す（pos-left / center / right）=====
