@@ -470,9 +470,27 @@ html, body {
 }
 
 .contact-title {
-  margin: 0;
-  font-size: clamp(26px, 3.2vw, 42px);
-  letter-spacing: .06em;
+  font-family: "source-han-serif-japanese", serif; /* ABOUTと同じフォント指定があれば */
+  font-size: 3rem;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 2rem;
+  letter-spacing: 0.1em;
+}
+
+.contact-card {
+  background: rgba(255, 255, 255, 0.9); /* 白背景・少し透けさせる */
+  padding: 40px;
+  border-radius: 30px; /* 角をABOUT風に丸く */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* 軽い影 */
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .contact-form {
@@ -486,57 +504,58 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  color: #ffffff; /* ラベルの文字を白にしてハッキリさせる */
-  font-size: 14px;
+}
+
+.label-text {
+  color: #897DB2; /* ABOUTのラベル色（紫系）に合わせる */
   font-weight: bold;
+  font-size: 0.9rem;
 }
 
 .contact-input,
 .contact-textarea {
-  background: rgba(255, 255, 255, 0.1); /* 入力エリアを少し明るく */
-  border: 1px solid rgba(255, 255, 255, 0.3); /* 境界線を白っぽく */
-  color: #ffffff; /* 入力する文字を白に */
-  padding: 12px;
-  border-radius: 8px;
-  outline: none;
-  transition: border-color 0.3s;
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #eee;
+  border-radius: 12px;
+  font-size: 1rem;
+  background-color: #f9f9f9;
+  transition: all 0.3s ease;
 }
 
 .contact-input:focus,
 .contact-textarea:focus {
-  border-color: #93C4DE; 
-  background: rgba(255, 255, 255, 0.15);
+  border-color: #93C4DE; /* 背景の青系に合わせる */
+  background-color: #fff;
+  outline: none;
 }
 
-.contact-textarea { min-height: 140px; resize: vertical; }
-.contact-input:focus, .contact-textarea:focus { border-color: rgba(255,255,255,.45); background: rgba(255,255,255,.09); }
-
-.contact-actions { display: flex; align-items: center; gap: 14px; margin-top: 6px; }
-
+/* 送信ボタン（ABOUTの雰囲気に合わせた丸ボタン） */
 .contact-btn {
-  border: 0;
-  background: rgba(255,255,255,.92);
-  color: rgba(10,10,12,.92);
-  font-weight: 800;
-  letter-spacing: .06em;
-  padding: 12px 18px;
-  border-radius: 999px;
+  background-color: #897DB2; /* 背景の開始色（紫系） */
+  color: white;
+  border: none;
+  padding: 12px 35px;
+  border-radius: 50px;
+  font-weight: bold;
   cursor: pointer;
+  transition: opacity 0.3s;
 }
 
-.contact-status { 
-  font-weight: bold;
-  margin-left: 15px;
-  color: #90ee90; }
+.contact-btn:hover {
+  opacity: 0.8;
+}
 
-.contact-corner-img {
-  position: absolute;
-  right: clamp(12px, 3vw, 40px);
-  bottom: clamp(12px, 3vw, 40px);
-  width: clamp(80px, 12vw, 160px);
-  height: auto;
-  pointer-events: none;
-  z-index: 2;
+.contact-footer {
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.contact-status {
+  font-size: 0.9rem;
+  color: #666;
 }
 
 /* ==========================================================================

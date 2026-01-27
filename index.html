@@ -195,30 +195,43 @@
       </div>
     </section>
 
-    <form class="contact-form" id="contactForm" action="https://api.staticforms.xyz/submit" method="POST">
-    <input type="hidden" name="accessKey" value="sf_4n1c07a6k21ilcdn3f5ihh43"> 
-    <input type="hidden" name="subject" value="ポートフォリオからのお問い合わせ">
-    
-    <input type="hidden" name="replyTo" value="@email"> 
+    <section class="screen" id="contact" data-grad-start="#93c4de" data-grad-end="#93c4de">
+  <div class="contact-wrap">
+    <h2 class="contact-title">CONTACT</h2>
 
-    <label class="contact-label">
-      <span>お名前</span>
-      <input class="contact-input" type="text" name="name" required />
-    </label>
-    <label class="contact-label">
-      <span>メールアドレス</span>
-      <input class="contact-input" type="email" name="email" required />
-    </label>
-    <label class="contact-label">
-      <span>お問い合わせ内容</span>
-      <textarea class="contact-textarea" name="message" rows="6" required></textarea>
-    </label>
+    <div class="contact-card">
+      <form class="contact-form" id="contactForm" action="https://api.staticforms.xyz/submit" method="POST">
+        <input type="hidden" name="accessKey" value="sf_4n1c07a6k21ilcdn3f5ihh43">
+        <input type="hidden" name="subject" value="ポートフォリオからのお問い合わせ">
+        <input type="hidden" name="replyTo" value="@email">
 
-    <div class="contact-actions">
-      <button class="contact-btn" type="submit">送信</button>
-      <p class="contact-status" id="contactStatus" aria-live="polite"></p>
+        <div class="contact-fields">
+          <label class="contact-label">
+            <span class="label-text">名前</span>
+            <input class="contact-input" type="text" name="name" required placeholder="お名前を入力してください" />
+          </label>
+          
+          <label class="contact-label">
+            <span class="label-text">メールアドレス</span>
+            <input class="contact-input" type="email" name="email" required placeholder="example@mail.com" />
+          </label>
+          
+          <label class="contact-label">
+            <span class="label-text">内容</span>
+            <textarea class="contact-textarea" name="message" rows="5" required placeholder="お問い合わせ内容をご記入ください"></textarea>
+          </label>
+        </div>
+
+        <div class="contact-footer">
+          <button class="contact-btn" type="submit">送信</button>
+          <p class="contact-status" id="contactStatus" aria-live="polite"></p>
+        </div>
+      </form>
     </div>
-</form>
+    
+    <img class="contact-corner-img" src="public/assets/starright.png" alt="" aria-hidden="true" />
+  </div>
+</section>
 
   </div>
 
