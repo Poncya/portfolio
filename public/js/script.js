@@ -364,28 +364,33 @@ contactForm.addEventListener('submit', async (e) => {
       contactStatus.textContent = '送信中...';
       contactStatus.style.color = '#fff';
 
-      // FormDataをそのまま送る設定に変更
+      // 1. フォームの入力内容をJavaScriptのオブジェクトに変換
       const formData = new FormData(contactForm);
+      const data = Object.fromEntries(formData.entries());
 
       try {
+        // 2. JSON形式で送信
         const response = await fetch('https://api.staticforms.xyz/submit', {
           method: 'POST',
-          body: formData, // JSON.stringifyをやめて直接送る
-          // headers の指定もブラウザに任せるため削除
+          body: JSON.stringify(data), // オブジェクトを文字列に変換
+          headers: {
+            'Content-Type': 'application/json' // JSONであることを明示
+          }
         });
 
         const result = await response.json();
 
-        if (result.success) {
-          contactStatus.textContent = 'ありがとうございます。送信が完了しました！';
+        // 成功判定
+        if (result.success || result.message.includes("successfully")) {
+          contactStatus.textContent = 'お問い合わせありがとうございます。送信完了しました！';
           contactStatus.style.color = '#90ee90';
           contactForm.reset();
         } else {
-          // エラー内容を詳しく出す
-          contactStatus.textContent = 'エラー: ' + result.message;
+          contactStatus.textContent = 'エラー: ' + (result.message || '再試行してください');
           contactStatus.style.color = '#ffcccb';
         }
       } catch (error) {
+        console.error('Submission Error:', error);
         contactStatus.textContent = '通信エラーが発生しました。';
         contactStatus.style.color = '#ffcccb';
       }
