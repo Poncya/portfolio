@@ -447,113 +447,56 @@ html, body {
 .film-item:focus-visible { outline: 3px solid rgba(255,255,255,.65); outline-offset: 4px; }
 
 /* ==========================================================================
-   6. CONTACT Section (横書き・筑紫A丸ゴシック版)
+   6. CONTACT Section (決定版：フォント・向き・配置を固定)
    ========================================================================== */
 
-#contact {
-  min-height: 100vh;
+#contact .contact-container {
   display: flex;
-  align-items: center;    
+  flex-direction: column; 
+  align-items: center; 
   justify-content: center;
-  position: relative;
-  overflow: hidden;
-  padding: 60px 0;
+  width: 90%;
+  max-width: 800px;
+  margin: 0 auto;
+  z-index: 10;
 }
 
-/* --- PC版（769px以上）：横並び・白タイトル・中央配置 --- */
+#contact .contact-title-side {
+  writing-mode: horizontal-tb !important; /* 横書き強制 */
+  font-family: "fot-tsukuardgothic-std", sans-serif !important; /* フォント強制 */
+  font-size: clamp(32px, 4vw, 48px) !important;
+  color: #ffffff !important;
+  margin-bottom: 40px !important;
+  text-align: center !important;
+  letter-spacing: 0.1em;
+  font-weight: 800;
+  display: block !important;
+}
+
+#contact .contact-form-modern {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.2); 
+  padding: clamp(20px, 5vw, 50px);
+  border-radius: 30px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* お名前・メールの横並び (PCのみ) */
 @media screen and (min-width: 769px) {
-  .contact-container {
-    display: flex;
-    flex-direction: column; /* タイトルを上に、フォームを下に。横並びにしたい場合は row に変更 */
-    align-items: center; 
-    justify-content: center;
-    width: 90%;
-    max-width: 800px; /* 横幅を少し絞ってスタイリッシュに */
-    z-index: 10;
-  }
-
-  .contact-title-side {
-    writing-mode: horizontal-tb; /* 横書きに修正 */
-    font-size: clamp(32px, 4vw, 48px); /* 他のセクションに近いサイズ */
-    color: #ffffff !important;
-    margin-bottom: 40px;
-    letter-spacing: 0.1em;
-    /* フォントを筑紫A丸ゴシックに指定 */
-    font-family: "fot-tsukuardgothic-std", sans-serif;
-    font-weight: 800;
-    opacity: 0.92;
-  }
-
-  .contact-form-modern {
-    width: 100%;
-    background: rgba(0, 0, 0, 0.2); 
-    padding: 50px;
-    border-radius: 30px;
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .contact-row {
+  #contact .contact-row {
     display: flex; 
     gap: 30px;
   }
 }
 
-/* --- 入力欄・ボタンの共通デザイン --- */
-.contact-group {
-  flex: 1;
-  margin-bottom: 25px;
-  text-align: left;
+/* 入力欄とラベルのフォントも一括強制 */
+#contact .contact-label-white,
+#contact .contact-input-modern,
+#contact .contact-btn-white {
+  font-family: "fot-tsukuardgothic-std", sans-serif !important;
 }
 
-.contact-label-white {
-  display: block;
-  color: #ffffff;
-  font-weight: 500;
-  margin-bottom: 10px;
-  font-size: 0.95rem;
-  font-family: "fot-tsukuardgothic-std", sans-serif; /* ラベルも統一 */
-}
-
-.contact-input-modern {
-  width: 100%;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 12px;
-  padding: 15px;
-  color: #fff;
-  font-family: "fot-tsukuardgothic-std", sans-serif; /* 入力文字も統一 */
-  outline: none;
-}
-
-.contact-btn-white {
-  background: #ffffff;
-  color: #333;
-  font-weight: 800;
-  padding: 14px 60px;
-  border-radius: 999px;
-  border: none;
-  cursor: pointer;
-  font-family: "fot-tsukuardgothic-std", sans-serif;
-  transition: transform 0.2s;
-}
-
-/* --- スマホ版（768px以下） --- */
-@media screen and (max-width: 768px) {
-  .contact-container {
-    width: 85%;
-  }
-  .contact-title-side {
-    font-size: 28px;
-    margin-bottom: 20px;
-  }
-  .contact-form-modern {
-    padding: 30px 20px;
-  }
-  .contact-row {
-    display: block;
-  }
-}
 /* ==========================================================================
    7. VIDEO BASE Section (Work Pages)
    ========================================================================== */
